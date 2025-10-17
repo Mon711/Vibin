@@ -1,0 +1,41 @@
+{% extends "layout2.html" %}
+
+{% block title %}
+    Recommendations
+{% endblock %}
+
+{% block main %}
+
+    <p class="lead fs-2 mb-3">Some Tracks to get you <span class="fst-italic text-info">Vibin'....</span></p>
+    <div class="container my-5">
+        <table class="table table-hover table-dark table-responsive">
+            <thead>
+                <tr>
+                    <th>SNo</th>
+                    <th>Track Name</th>
+                    <th>Artists</th>
+                    <th>Release Date</th>
+                </tr>
+            </thead>
+            <tbody class="table-group-divider">
+                {% for i in range(0,no_of_tracks) %}
+                    <tr>
+                        <th scope="row">{{ i + 1 }}</th>
+                        <td>{{ data["tracks"][i]["name"] }}</td>
+                        <td>
+                            {% for j in range(0, data["tracks"][i]["artists"]|length) %}
+                                {% if j == data["tracks"][i]["artists"]|length - 1  %}
+                                    {{ data["tracks"][i]["artists"][j]["name"] }}
+                                {% else %}
+                                    {{ data["tracks"][i]["artists"][j]["name"] }},    
+                                {% endif %}    
+                            {% endfor %}
+                        </td>
+                        <td>{{ data["tracks"][i]["album"]["release_date"] }}</td>
+                    </tr>   
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+{% endblock %}

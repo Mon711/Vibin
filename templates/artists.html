@@ -1,0 +1,26 @@
+{% extends "layout2.html" %}
+
+{% block title %}
+    Artists
+{% endblock %}
+
+{% block main %}
+
+    <div class="container text-center">
+        <p class="lead fs-3 mb-4 text-info-emphasis">These are your <mark>Top 3 Artists</mark> </span>from the <span class="text-decoration-underline">last 6 months of listening</span></p>
+        <div class="row">
+        {% for i in range(0,items) %}
+            <div class="col-lg my-5">
+                <p class="monospace fw-semibold">{{  data["items"][i]["name"] }}</p>
+                <img src='{{ data["items"][i]["images"][0]["url"] }}' alt="artist_pic" class="rounded border border-3 border-success mb-2" style="height:50vh;">
+                <p class="monospace">Popularity : {{  data["items"][i]["popularity"] }}</p>
+            </div>
+        {% endfor %}    
+        </div>
+
+        <div class="container text-center my-5">
+            <p class="lead fs-3 fw-lighter">Based on your top Artists, we have some <a href="/recommendations" class="btn btn-outline-success">Recommendations <i class="bi bi-arrow-bar-right"></i></a> for you</p>
+        </div>
+    </div>
+
+{% endblock %}

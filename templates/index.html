@@ -1,0 +1,15 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Home
+{% endblock %}
+
+{% block main %}
+
+    <div class="container-fluid" style="position:absolute;top:25vh">
+        <i class="bi bi-music-note-list" style="font-size: 5rem;color: whitesmoke;"></i>
+        <p class="lead fs-3 fw-semibold p-2 mt-3">Click the Button to Authenticate <span class="text-success-emphasis fst-italic">Vibin'</span> with your <i class="bi bi-spotify mx-1" style="color:#1DB954;font-size: larger;"></i> account</p>
+        <a class="btn btn-outline-success btn-lg" role="button" href="/authenticating">Authenticate</a>
+    </div>
+
+{% endblock %}
